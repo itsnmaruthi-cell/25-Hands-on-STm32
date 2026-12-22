@@ -39,7 +39,7 @@ The external LED connected to PA6 toggles every second.
 
 Successfully implemented and tested external LED blinking using direct GPIO register access.
 
-See `LED_Blinking_Demo.mp4` for the working demonstration,added in the repository.
-
+See `LED_Blinking_Demo.mp4` for the working demonstration.
+[Watch LED Blinking Demo](LED_Blinking_Demo.mp4)
 ## Tools
 STM32CubeIDE | Embedded C | STM32F401RE
