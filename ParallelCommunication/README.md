@@ -40,16 +40,21 @@ This LED-based prototype helps demonstrate how parallel communication works.
 ## Demonstration
 
 ### Character A
-![Character A](images/A_Char.jpeg)
+<img width="738" height="1600" alt="A_Char" src="https://github.com/user-attachments/assets/c4e7b327-8d23-41b0-954f-99c0d468fa44" />
+
 
 ### Character B
-![Character B](images/B_Char.jpeg)
+<img width="738" height="1600" alt="B_Char" src="https://github.com/user-attachments/assets/25956caf-7ac2-4895-a3db-7765a3a6de5a" />
+
+
 
 ### Character C
-![Character C](images/C_Char.jpeg)
+<img width="738" height="1600" alt="C_Char" src="https://github.com/user-attachments/assets/672e0ebb-4a64-44cd-ab86-038aef234487" />
+
 
 ### Character D
-![Character D](images/D_Char.jpeg)
+<img width="738" height="1600" alt="D_Char" src="https://github.com/user-attachments/assets/fe8241b2-a0df-41cd-b3c7-afc16ecc931d" />
+
 
 ## Example: ASCII Character 'A'
 
