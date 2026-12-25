@@ -1,0 +1,8 @@
+../Core/Src/main.c:22:6:pinSetPortSet	16	static
+../Core/Src/main.c:41:6:pinInit	8	static
+../Core/Src/main.c:51:6:checkBit	16	static
+../Core/Src/main.c:62:6:sendChar	16	static
+../Core/Src/main.c:73:6:displayCharacter	16	static
+../Core/Src/main.c:77:5:main	8	static
+../Core/Src/main.c:91:6:SystemClock_Config	88	static
+../Core/Src/main.c:123:6:Error_Handler	4	static,ignoring_inline_asm
