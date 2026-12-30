@@ -1,0 +1,133 @@
+/*
+ * Interrupt_Configuration.h
+ *
+ *  Created on: 30-Dec-2026
+ *      Author: Dell
+ */
+
+#ifndef INC_INTERRUPT_CONFIGURATION_H_
+#define INC_INTERRUPT_CONFIGURATION_H_
+typedef struct{
+	volatile uint32_t NVIC_ISER0;
+	volatile uint32_t NVIC_ISER1;
+	volatile uint32_t NVIC_ISER2;
+	volatile uint32_t NVIC_ISER3;
+	volatile uint32_t NVIC_ISER4;
+	volatile uint32_t NVIC_ISER5;
+	volatile uint32_t NVIC_ISER6;
+	volatile uint32_t NVIC_ISER7;
+}NVIC_ISER_STRUCT;
+#define NVIC_ISER_BASE (0XE000E100)
+#define MY_NVIC_ISER ((volatile NVIC_ISER_STRUCT*)(NVIC_ISER_BASE))
+typedef struct{
+	volatile uint32_t NVIC_ICER0;
+	volatile uint32_t NVIC_ICER1;
+	volatile uint32_t NVIC_ICER2;
+	volatile uint32_t NVIC_ICER3;
+	volatile uint32_t NVIC_ICER4;
+	volatile uint32_t NVIC_ICER5;
+	volatile uint32_t NVIC_ICER6;
+	volatile uint32_t NVIC_ICER7;
+}NVIC_ICER_STRUCT;
+typedef struct
+{
+    volatile uint8_t IPR[240];
+} NVIC_IPR_STRUCT;
+#define NVIC_IPR_BASE (0XE000E400)
+#define MY_NVIC_IPR ((volatile NVIC_IPR_STRUCT*)(NVIC_IPR_BASE))
+#define NVIC_ICER_BASE (0XE000E180)
+#define MY_NVIC_ICER ((volatile NVIC_ICER_STRUCT*)(NVIC_ICER_BASE))
+#define NVIC_ICPR_BASE (0xE000E280U)
+#define MY_NVIC_ICPR ((volatile uint32_t*)NVIC_ICPR_BASE)
+void CLEAR_PENDING_INTERRUPTS(void)
+{
+	//ICPR USES DIRECT ASSIGNEMENT
+	*MY_NVIC_ICPR = (1U << 25);
+	*MY_NVIC_ICPR = (1U << 28);
+}
+void NVIC_ISER_ENABLE(uint8_t Interrupt_Number)
+{
+	uint8_t NVIC_Index=Interrupt_Number/32U;
+	uint8_t BIT_Position=Interrupt_Number%32U;
+	if(NVIC_Index==0U)
+	{
+		MY_NVIC_ISER->NVIC_ISER0 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==1U)
+	{
+		MY_NVIC_ISER->NVIC_ISER1 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==2U)
+	{
+		MY_NVIC_ISER->NVIC_ISER2 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==3U)
+	{
+		MY_NVIC_ISER->NVIC_ISER3 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==4U)
+	{
+		MY_NVIC_ISER->NVIC_ISER4 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==5U)
+	{
+		MY_NVIC_ISER->NVIC_ISER5 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==6U)
+	{
+		MY_NVIC_ISER->NVIC_ISER6 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else
+	{
+		MY_NVIC_ISER->NVIC_ISER7 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+}
+void NVIC_ICER_ENABLE(uint8_t Interrupt_Number)
+{
+	uint8_t NVIC_Index=Interrupt_Number/32U;
+	uint8_t BIT_Position=Interrupt_Number%32U;
+	if(NVIC_Index==0U)
+	{
+		MY_NVIC_ICER->NVIC_ICER0 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==1U)
+	{
+		MY_NVIC_ICER->NVIC_ICER1 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==2U)
+	{
+		MY_NVIC_ICER->NVIC_ICER2 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==3U)
+	{
+		MY_NVIC_ICER->NVIC_ICER3 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==4U)
+	{
+		MY_NVIC_ICER->NVIC_ICER4 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==5U)
+	{
+		MY_NVIC_ICER->NVIC_ICER5 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else if(NVIC_Index==6U)
+	{
+		MY_NVIC_ICER->NVIC_ICER6 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+	else
+	{
+		MY_NVIC_ICER->NVIC_ICER7 |= (1U<<BIT_Position);//INTERRUPTS ENABLED FOR CORRESPONDING PERIHERAL
+	}
+}
+void SET_INTERRUPT_PRIORITY (uint8_t Interrupt_Number,uint16_t PRIORITY)
+{
+	MY_NVIC_IPR->IPR[Interrupt_Number]=(uint8_t)PRIORITY;
+
+
+}
+
+
+
+
+
+#endif /* INC_INTERRUPT_CONFIGURATION_H_ */
